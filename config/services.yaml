@@ -1,0 +1,19 @@
+services:
+    _defaults:
+        autowire: true
+        autoconfigure: true
+
+    PsychedCms\Advertising\:
+        resource: '../src/'
+        exclude:
+            - '../src/Entity/'
+            - '../src/PsychedCmsAdvertisingBundle.php'
+
+    PsychedCms\Advertising\State\AdCampaignProcessor:
+        arguments:
+            $persistProcessor: '@api_platform.doctrine.orm.state.persist_processor'
+
+    PsychedCms\Advertising\Controller\AdMediaController:
+        arguments:
+            $adsStorage: '@ads.storage'
+            $publicUrl: '%env(default::MINIO_ADS_PUBLIC_URL)%'
